@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Garimpo das Promos | Ofertas e Cupons: eu garimpo, você paga menos</title>
-<meta name="description" content="Entre grátis no grupo do WhatsApp do Garimpo das Promos e receba achados de 40% ou mais em tênis, whey, perfume, celular, TV e mais, garimpados no Mercado Livre e na Shopee.">
+<title>Garimpo das Promos | Grupo VIP de promoções no WhatsApp</title>
+<meta name="description" content="Só achados e promos de lojas confiáveis do Mercado Livre e da Shopee, com link direto para a loja. Entre grátis no grupo VIP do WhatsApp.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Garimpo das Promos | Eu garimpo, você paga menos">
 <meta property="og:description" content="Achados de 40% ou mais todo dia no nosso grupo grátis do WhatsApp.">
@@ -155,7 +155,7 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
   /* v2 minimalista (preto + dourado) */
   :root{--bg:#000;--bg2:#0B0B0F;--gold:#FFC21A;--gold-lt:#FFD95C;--gold-dk:#D99A00;--muted:#C4C4CC;--dim:#9A9AA6;--faint:#6E6E78;--line:rgba(255,255,255,.08)}
   html{background:#000}
-  body{background:radial-gradient(90% 38% at 50% 10%,rgba(255,194,26,.14) 0%,rgba(255,194,26,0) 60%),linear-gradient(180deg,#0B0B0F 0%,#000 55%)!important;background-color:#000!important}
+  body{background:radial-gradient(100% 46% at 50% 8%,rgba(255,194,26,.30) 0%,rgba(255,194,26,.10) 38%,rgba(255,194,26,0) 68%),linear-gradient(180deg,#0B0B0F 0%,#000 55%)!important;background-color:#000!important}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(70% 45% at 50% 20%,#000,transparent);mask-image:radial-gradient(70% 45% at 50% 20%,#000,transparent)}
   .avatar{width:176px!important;height:176px!important;padding:0!important;background:none!important;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(31,75,255,.25)!important}
   .avatar img{width:176px!important;height:176px!important}
@@ -169,6 +169,23 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
   .topbar .live{border:1.5px solid rgba(37,211,102,.7);border-radius:999px;padding:8px 12px;background:rgba(37,211,102,.08);font-size:10px!important;letter-spacing:.6px!important;white-space:nowrap}
   @media (max-width:420px){.topbar .live{font-size:9.5px!important;padding:7px 10px;letter-spacing:.3px!important}.topbtn{padding:0 12px!important;font-size:13px!important}}
   @media (max-width:360px){.topbar .live{font-size:8.6px!important;padding:7px 8px}}
+  .hook{margin-top:24px;font-size:38px;line-height:1.06}
+  .hook span{background:linear-gradient(100deg,#FFC21A 0%,#FFC21A 38%,#FFF8DC 50%,#FFC21A 62%,#FFC21A 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 12px rgba(255,194,26,.55)) drop-shadow(0 0 28px rgba(255,194,26,.25));animation:txtshine 3.2s ease-in-out infinite}
+  @keyframes txtshine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.hook span{animation:none}}
+  .hooksub{margin-top:12px;font-size:16px;color:#DCDCE2}
+  .roll{margin-top:30px;width:100%}
+  .rk{display:flex;align-items:center;justify-content:center;gap:10px}
+  .rk i{font-style:normal;font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0}
+  .track{margin-top:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .belt{display:flex;gap:8px;width:max-content;animation:roll 28s linear infinite}
+  .belt span{flex:none;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,194,26,.35);background:rgba(255,194,26,.05);font-size:13px;font-weight:700;white-space:nowrap}
+  @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.belt{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.belt span[aria-hidden]{display:none}}
+  .avatar{width:120px!important;height:120px!important}
+  .avatar img{width:120px!important;height:120px!important}
+  @media (max-width:360px){.hook{font-size:33px}}
 </style>
 </head>
 <body>
@@ -185,40 +202,19 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
 
   <div class="avatar"><img src="/assets/perfil.webp" alt="Matheus, do Garimpo das Promos" width="176" height="176" fetchpriority="high" decoding="async"></div>
 
-  <p class="sub">Eu garimpo as melhores promoções do Mercado Livre e da Shopee e mando primeiro no meu grupo do WhatsApp</p>
-  <h1>EU GARIMPO<br>VOCÊ <span>PAGA MENOS</span></h1>
+  <h1 class="hook">SÓ ACHADOS E PROMOS DE <span>LOJAS CONFIÁVEIS</span></h1>
+  <p class="sub hooksub">do Mercado Livre e da Shopee, com link direto para a loja.</p>
 
   <a class="cta" id="cta-hero" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR" rel="noopener">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#050B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.8-5.2A8.5 8.5 0 1 1 8.2 19.2L3 21z"/></svg>
-    Entrar no grupo grátis
+    ENTRAR NO GRUPO VIP
   </a>
-
   <div class="checks"><span><b>✓</b> 100% grátis</span><span><b>✓</b> Sai quando quiser</span></div>
-  <p class="novo">Grupo novo: quem entra agora recebe tudo desde o começo.</p>
 
-  <section class="daily" aria-label="Tipos de promoção">
-    <div class="kicker">TODO DIA NO GRUPO</div>
-    <div class="gold3d">ACHADOS DE<br>40% OU +</div>
-    <div class="de">de desconto em:</div>
-  </section>
-
-  <div class="cats">
-    <span>Tênis</span><span>Suplementos</span><span>Perfume</span><span>Celular</span>
-    <span>TV</span><span>Relógio</span><span>Roupas</span><span>Tech</span>
+  <div class="roll" aria-label="O que cai no grupo">
+    <div class="kicker rk"><i aria-hidden="true">↓</i>O QUE CAI NO GRUPO<i aria-hidden="true">↓</i></div>
+    <div class="track"><div class="belt"><span>👟 Tênis</span><span>🇧🇷 Perfume nacional</span><span>🇺🇸 Perfume importado</span><span>💪 Suplementos</span><span>📱 Celular</span><span>📺 TV</span><span>❄️ Ar-condicionado</span><span>⌚ Relógio</span><span>👕 Roupas</span><span>🎧 Fone bluetooth</span><span>💻 Notebook</span><span aria-hidden="true">👟 Tênis</span><span aria-hidden="true">🇧🇷 Perfume nacional</span><span aria-hidden="true">🇺🇸 Perfume importado</span><span aria-hidden="true">💪 Suplementos</span><span aria-hidden="true">📱 Celular</span><span aria-hidden="true">📺 TV</span><span aria-hidden="true">❄️ Ar-condicionado</span><span aria-hidden="true">⌚ Relógio</span><span aria-hidden="true">👕 Roupas</span><span aria-hidden="true">🎧 Fone bluetooth</span><span aria-hidden="true">💻 Notebook</span></div></div>
   </div>
-
-  <details>
-    <summary>COMO FUNCIONA
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </summary>
-    <div class="steps">
-      <div class="step"><i>1</i><span><b>Eu garimpo</b> centenas de ofertas por dia e confiro o preço.</span></div>
-      <div class="step"><i>2</i><span><b>Só as boas vão pro grupo</b>, com o link da loja.</span></div>
-      <div class="step"><i>3</i><span><b>Você compra direto na loja</b>, pelo preço da promoção.</span></div>
-    </div>
-  </details>
-
-  <a class="cta small" id="cta-footer" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR" rel="noopener">Quero entrar no grupo</a>
 
   <section class="stores" aria-label="Lojas">
     <div class="kicker">PROMOÇÕES GARIMPADAS EM</div>
@@ -229,14 +225,7 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
     </div>
   </section>
 
-  <details id="privacidade" class="priv">
-    <summary>PRIVACIDADE
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </summary>
-    <div class="steps"><p style="margin:0; font-size:13px; line-height:1.5; color:#B9C3D3">Não pedimos cadastro nem dado pessoal para participar. Seu número fica visível no WhatsApp conforme as regras do próprio app. Pra sair, basta um toque no próprio app. Não vendemos nem compartilhamos seus dados com terceiros.</p></div>
-  </details>
-
-  <p class="legal">Não vendo nada: sou afiliado e garimpo as promoções. Os preços são os do momento da captura e podem mudar.</p>
+  <p class="legal">Sou afiliado: você não paga nada a mais. Os preços são os do momento da captura e podem mudar.</p>
   <div class="foot">
     <a href="https://instagram.com/garimpopromos.of" target="_blank" rel="noopener">@garimpopromos.of</a>
     <span>© 2026 Garimpo das Promos</span>
@@ -257,7 +246,7 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
   function trackLead(sourceId) {
     try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: sourceId }); } catch (e) {}
   }
-  ["cta-top", "cta-hero", "cta-footer"].forEach(function (id) {
+  ["cta-top", "cta-hero"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener("click", function (ev) {
       trackLead(id);
@@ -265,7 +254,6 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
       setTimeout(openGroup, 300);
     });
   });
-  if (location.hash === "#privacidade") { var d = document.getElementById("privacidade"); if (d) d.open = true; }
 })();
 </script>
 </body>
