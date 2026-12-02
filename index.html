@@ -1,21 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Garimpo das Promos | Grupo VIP de promoções no WhatsApp</title>
-<meta name="description" content="Só achados e promos de lojas confiáveis do Mercado Livre e da Shopee, com link direto para a loja. Entre grátis no grupo VIP do WhatsApp.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="Garimpo das Promos | Eu garimpo, você paga menos">
-<meta property="og:description" content="Achados de 40% ou mais todo dia no nosso grupo grátis do WhatsApp.">
-<meta property="og:type" content="website">
-<link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#0B0B0F">
+<title>Grupo de ofertas no WhatsApp · Garimpo das Promos</title>
+<meta name="description" content="A gente caça as melhores ofertas da internet, e você recebe no WhatsApp. Grupo grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/assets/perfil.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -33,221 +27,257 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel Code -->
 <style>
-  :root{
-    --bg:#050B16; --bg2:#10213A; --ink:#FFFFFF; --muted:#B9C3D3; --dim:#8D99AD; --faint:#6F7C92;
-    --gold:#FFB800; --gold-lt:#FFD45C; --gold-dk:#E69F00;
-    --line:rgba(255,255,255,.07);
-  }
-  *{box-sizing:border-box}
-  html{background:#03070F}
-  html,body{margin:0}
-  body{
-    min-height:100vh; color:var(--ink); font-family:Montserrat,system-ui,sans-serif;
-    background:radial-gradient(120% 55% at 50% 0%, var(--bg2) 0%, var(--bg) 55%, #03070F 100%) no-repeat;
-    background-color:#03070F;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:440px; margin:0 auto; padding:44px 22px 36px; display:flex; flex-direction:column; align-items:center; text-align:center}
+:root{
+  --bg:#0B0B0F;--ink:#F5F3EC;--mut:#A6A39A;
+  --gold:#FFC21A;--gold2:#FFD95C;--gold3:#B8860B;
+  --wa:#25D366;--wa-top:#4BEA86;--wa-low:#16A34A;--wa-edge:#0E7A36;
+  --glass:rgba(255,255,255,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow-x:hidden;
+  font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:
+    radial-gradient(70% 40% at 50% 48%,rgba(255,194,26,.16),rgba(255,194,26,0) 70%),
+    radial-gradient(120% 80% at 50% 0%,#17151F 0%,var(--bg) 60%),
+    radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%);
+  overflow:hidden;
+}
+.page{
+  height:100vh;height:100svh;max-width:460px;margin:0 auto;
+  padding:max(14px,env(safe-area-inset-top)) 18px max(10px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;
+}
 
-  /* mascote */
-  .avatar{width:132px; height:132px; border-radius:50%; padding:4px;
-    background:linear-gradient(145deg,#FFE08A,var(--gold) 45%,#8A5A00);
-    box-shadow:0 0 40px rgba(255,184,0,.30)}
-  .avatar img{width:124px; height:124px; border-radius:50%; object-fit:cover; display:block}
+/* TOPO — painel ao vivo */
+.live{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,194,26,.55);
+  box-shadow:0 0 18px rgba(255,194,26,.18),inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.45);
+  font-weight:800;font-size:clamp(10.5px,2.95vw,12.5px);letter-spacing:.4px;
+}
+.scan{display:inline-block;animation:scan 1.8s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(-2px) rotate(-8deg)}50%{transform:translateX(2px) rotate(8deg)}}
+.ok{width:18px;height:18px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:okp 2s infinite}
+.ok:after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg) translate(-.5px,-1px)}
+@keyframes okp{70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
-  /* selo com bolinha piscando */
-  .badge{margin-top:22px; display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
-    border:1px solid rgba(255,184,0,.35); border-radius:999px;
-    font-size:11px; font-weight:700; letter-spacing:1.4px; color:var(--gold-lt)}
-  .dot{width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold);
-    animation:blink 1.6s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.12; transform:scale(.55); box-shadow:0 0 0 transparent}}
+.feed{position:relative;height:42px;width:100%;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.feed span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;opacity:0;transform:translateY(100%);transition:transform .45s ease,opacity .45s ease}
+.feed span.on{opacity:1;transform:none}
+.feed span.out{opacity:0;transform:translateY(-100%)}
+.feed b{color:var(--gold);font-weight:900;margin:0 5px}
 
-  .sub{margin:16px 0 0; font-size:15px; line-height:1.5; color:var(--muted); max-width:330px}
-  h1{margin:14px 0 0; font-family:Anton,Impact,sans-serif; font-weight:400; font-size:44px; line-height:1.04; letter-spacing:.3px}
-  h1 span{color:var(--gold)}
+/* MENSAGEM */
+.msg{display:flex;flex-direction:column;align-items:center;gap:10px}
+h1{
+  font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;
+  font-size:clamp(32px,10.2vw,44px);line-height:1.05;white-space:nowrap;letter-spacing:.5px;text-transform:uppercase;
+}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 24px rgba(255,194,26,.45)}
+.slogan{font-size:15px;line-height:1.4;color:#D8D5CC;max-width:320px;font-weight:500}
 
-  /* botão: pulo + brilho passando */
-  .cta{position:relative; overflow:hidden; margin-top:26px; width:100%; height:60px; border-radius:16px;
-    display:flex; align-items:center; justify-content:center; gap:10px;
-    background:linear-gradient(180deg,var(--gold-lt) 0%,var(--gold) 55%,var(--gold-dk) 100%);
-    color:#050B16; text-decoration:none; font-size:17px; font-weight:800;
-    box-shadow:0 10px 30px rgba(255,184,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
-    animation:hop 2.8s ease-in-out infinite; -webkit-tap-highlight-color:transparent}
-  .cta::after{content:""; position:absolute; top:-20%; left:-60%; width:40%; height:140%;
-    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 100%);
-    transform:skewX(-20deg); animation:shine 2.8s ease-in-out infinite}
-  .cta:active{transform:scale(.97)}
-  .cta svg{flex-shrink:0}
-  @keyframes hop{0%,62%,100%{transform:translateY(0)} 70%{transform:translateY(-7px)} 78%{transform:translateY(0)} 84%{transform:translateY(-3px)} 90%{transform:translateY(0)}}
-  @keyframes shine{0%,30%{left:-60%} 60%,100%{left:130%}}
-  .cta.small{height:56px; font-size:16px; margin-top:28px}
+/* CONTADOR — pulso de energia */
+.timer{position:relative;width:100%;max-width:330px;border-radius:20px;padding:2px;isolation:isolate}
+.timer:before{ /* luz correndo pela borda */
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:conic-gradient(from var(--a),rgba(255,194,26,.25) 0deg,rgba(255,194,26,.25) 250deg,#FFF3C4 300deg,var(--gold) 320deg,rgba(255,194,26,.25) 360deg);
+  animation:spin 3.2s linear infinite;
+}
+.timer:after{ /* glow que respira */
+  content:"";position:absolute;inset:-14px;border-radius:30px;z-index:-2;
+  background:radial-gradient(closest-side,rgba(255,194,26,.38),rgba(255,194,26,0));
+  animation:breathe 2.8s ease-in-out infinite;
+}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes breathe{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1.02)}}
+.tin{border-radius:18px;background:linear-gradient(180deg,#17151C,#0F0E13);padding:14px 12px 12px}
+.tlabel{font-size:12px;font-weight:900;letter-spacing:1.4px;color:var(--gold2)}
+.clock{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:8px}
+.u{display:flex;flex-direction:column;align-items:center;min-width:72px}
+.u b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:46px;line-height:1;color:var(--gold);
+  text-shadow:0 0 18px rgba(255,194,26,.55);font-variant-numeric:tabular-nums}
+.u small{margin-top:4px;font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--mut)}
+.sep{font-family:Anton,sans-serif;font-size:38px;line-height:1.1;color:rgba(255,194,26,.6)}
 
-  .checks{margin-top:14px; display:flex; gap:18px; font-size:12px; font-weight:600; color:var(--dim)}
-  .checks b{color:var(--gold)}
+/* CTA — tecla 3D */
+.ctawrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cta{
+  width:84%;min-width:290px;max-width:390px;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:17px 10px 16px;border-radius:16px;text-decoration:none;color:#fff;
+  font-weight:900;font-size:clamp(12.5px,3.5vw,15px);letter-spacing:-.1px;white-space:nowrap;text-shadow:0 1.5px 0 rgba(0,0,0,.3);
+  background:linear-gradient(180deg,var(--wa-top) 0%,var(--wa) 42%,var(--wa-low) 100%);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.45),
+    inset 0 -3px 0 rgba(0,0,0,.18),
+    0 7px 0 var(--wa-edge),
+    0 14px 26px rgba(37,211,102,.32);
+  transform:translateY(0);transition:transform .08s ease,box-shadow .08s ease;
+  -webkit-tap-highlight-color:transparent;animation:nudge 2.4s ease-in-out infinite;
+}
+.cta svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.3))}
+.cta:hover{filter:brightness(1.05)}
+.cta:active{animation:none;transform:translateY(6px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 1px 0 var(--wa-edge),0 6px 14px rgba(37,211,102,.25)}
+@keyframes nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
+.trust{font-size:12px;line-height:1.45;color:var(--mut);max-width:310px}
+.trust strong{color:var(--ink);font-weight:700}
 
-  /* 40% ou + em ouro 3D */
-  .daily{margin-top:44px}
-  .kicker{font-size:12px; font-weight:700; letter-spacing:2px; color:var(--dim)}
-  .gold3d{margin-top:10px; font-family:Anton,Impact,sans-serif; font-size:52px; line-height:1;
-    background:linear-gradient(180deg,#FFF2C4 0%,#FFD45C 35%,#FFB800 60%,#B87900 100%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 1px 0 #C98A00) drop-shadow(0 2px 0 #A87200) drop-shadow(0 3px 0 #875B00) drop-shadow(0 4px 0 #6B4800) drop-shadow(0 10px 18px rgba(255,184,0,.45));
-    animation:glow 3.5s ease-in-out infinite}
-  @keyframes glow{0%,100%{filter:drop-shadow(0 1px 0 #C98A00) drop-shadow(0 2px 0 #A87200) drop-shadow(0 3px 0 #875B00) drop-shadow(0 4px 0 #6B4800) drop-shadow(0 10px 18px rgba(255,184,0,.40))}
-                  50%{filter:drop-shadow(0 1px 0 #C98A00) drop-shadow(0 2px 0 #A87200) drop-shadow(0 3px 0 #875B00) drop-shadow(0 4px 0 #6B4800) drop-shadow(0 10px 26px rgba(255,184,0,.70))}}
-  .de{margin-top:14px; font-size:14px; font-weight:600; color:#DCE3EE}
+footer{font-size:10.5px;color:#5E5B55}
+.rights{background:none;border:0;color:#6E6A62;font:500 10.5px Montserrat,system-ui,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px}
+.legal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.legal[hidden]{display:none}
+.lbox{position:relative;width:100%;max-width:440px;max-height:82vh;overflow:auto;background:#141318;border:1px solid rgba(255,194,26,.35);border-radius:18px;padding:20px 18px 16px;text-align:left}
+.lbox h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.4px;color:var(--gold);margin-bottom:10px}
+.lbox p{font-size:13px;line-height:1.5;color:#D8D5CC;margin-top:8px}.lbox strong{color:#fff}
+.lbox .cr{color:#8A867D;font-size:11.5px;margin-top:14px}
+.lx{position:absolute;top:8px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
-  /* categorias: sempre 2 linhas */
-  .cats{margin-top:14px; width:100%; display:grid; grid-template-columns:1fr 1.45fr 1fr 1fr; gap:8px}
-  .cats span{padding:10px 4px; border-radius:999px; border:1px solid rgba(255,184,0,.4); background:rgba(255,184,0,.06);
-    font-size:12.5px; font-weight:700; font-style:italic; white-space:nowrap}
-
-  /* como funciona (minimizado) */
-  details{margin-top:40px; width:100%; text-align:left; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid var(--line)}
-  summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
-    padding:16px 18px; font-size:12px; font-weight:700; letter-spacing:2px; color:var(--dim); min-height:48px}
-  summary::-webkit-details-marker{display:none}
-  summary svg{transition:transform .25s}
-  details[open] summary svg{transform:rotate(180deg)}
-  .steps{padding:0 18px 16px; display:flex; flex-direction:column; gap:12px}
-  .step{display:flex; gap:14px; font-size:14px; line-height:1.45; color:#DCE3EE}
-  .step i{font-style:normal; font-family:Anton,Impact,sans-serif; font-size:20px; color:var(--gold); width:18px; flex-shrink:0}
-  .step b{color:#fff}
-
-  /* lojas */
-  .stores{margin-top:30px; width:100%}
-  .logos{margin-top:12px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
-  .logo{position:relative; height:52px; border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center}
-  .logo img{height:100%; width:100%; object-fit:contain; display:block}
-  .logo.ml{background:#FFE600} .logo.sh{background:#F8492F} .logo.am{background:#FF6200}
-  .logo.off{filter:grayscale(1) brightness(.5); opacity:.5}
-    .logo-wrap{position:relative}
-  .logo-wrap em{position:absolute; z-index:1; inset:auto 0 4px 0; font-style:normal; font-size:9px; font-weight:800; letter-spacing:1px; color:#fff; text-shadow:0 1px 2px #000}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.toprow .pill{flex:0 1 auto;white-space:nowrap}
+.enter{flex:none;background:linear-gradient(180deg,var(--wa-top),var(--wa) 50%,var(--wa-low));color:#fff;font-weight:900;font-size:13px;
+  padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 var(--wa-edge),0 6px 14px rgba(37,211,102,.25)}
+.enter:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 var(--wa-edge)}
+.hero{display:flex;justify-content:center;width:100%;padding-right:40px}
+.avwrap{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.glow{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,26,.75),rgba(255,194,26,.18) 58%,rgba(255,194,26,0) 72%);filter:blur(8px);animation:breathe 2.8s ease-in-out infinite}
+.ring{position:absolute;inset:14px;border-radius:50%;border:2px solid rgba(255,194,26,.7);animation:ring 2.8s ease-out infinite}
+.ring.r2{animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.av{position:relative;width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);
+  box-shadow:0 0 0 5px rgba(255,194,26,.22),0 0 30px rgba(255,194,26,.55),0 12px 30px rgba(0,0,0,.6)}
+.badge{position:absolute;left:118px;bottom:22px;transform:rotate(-5deg);white-space:nowrap;
+  background:linear-gradient(180deg,#fff,#E9E6DD);color:#111;font-weight:900;font-size:12px;letter-spacing:.2px;
+  padding:7px 11px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 2px var(--gold);animation:tilt 2.8s ease-in-out infinite}
+.badge b{color:#D99A00;font-weight:900}
+@keyframes tilt{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-2deg) scale(1.05)}}
+@media (max-height:760px){.avwrap{width:136px;height:136px}.av{width:104px;height:104px}.ring{inset:10px}.badge{font-size:11px;bottom:12px;left:96px}}
+@media (max-height:700px){.avwrap{width:124px;height:124px}.av{width:98px;height:98px}.badge{left:88px;bottom:8px}.h1fix{}.u b{font-size:34px}}
+@media (max-width:380px){.pill{font-size:11px;padding:8px 11px;gap:6px}.enter{padding:8px 12px;font-size:12px}}
 
 
-  /* barra fixa no topo: selo + botão */
-  .topbar{position:fixed; top:0; left:0; right:0; z-index:50;
-    background:rgba(5,11,22,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(255,184,0,.18); padding-top:env(safe-area-inset-top)}
-  .topbar .in{max-width:440px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:center; gap:14px}
-  .topbar .live{display:flex; align-items:center; gap:8px; font-size:10.5px; font-weight:800; letter-spacing:1.2px; color:var(--gold-lt); white-space:nowrap}
-  .topbtn{position:relative; overflow:hidden; flex-shrink:0; height:40px; padding:0 16px; border-radius:12px; display:inline-flex; align-items:center; gap:7px;
-    background:#25D366; color:#06240F; text-decoration:none; font-size:13.5px; font-weight:800;
-    box-shadow:0 6px 18px rgba(37,211,102,.35); animation:hop 2.8s ease-in-out infinite; -webkit-tap-highlight-color:transparent}
-  .topbtn::after{content:""; position:absolute; top:-20%; left:-60%; width:40%; height:140%;
-    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 100%);
-    transform:skewX(-20deg); animation:shine 2.8s ease-in-out infinite}
-  .wrap{padding-top:92px}
-  @media (max-width:360px){ .topbar .live{font-size:9.5px; letter-spacing:.8px} .topbtn{padding:0 12px; font-size:12.5px} }
-  .brand{margin-top:12px; font-size:15px; font-weight:800; letter-spacing:.3px}
-  .brand span{color:var(--gold-lt); font-weight:600; letter-spacing:2px; font-size:12px; text-transform:uppercase}
-  .novo{margin:12px 0 0; font-size:12.5px; color:var(--muted)}
-  .avatar{background:linear-gradient(145deg,#FFE08A,var(--gold) 45%,#8A5A00); box-shadow:0 0 40px rgba(31,75,255,.35)}
-  .legal{margin:28px 0 0; font-size:11px; line-height:1.5; color:var(--faint); max-width:330px}
-
-  .priv{margin-top:28px}
-  .foot{margin-top:14px; display:flex; gap:14px; font-size:11px; color:var(--faint)}
-  .foot a{color:var(--gold-lt); text-decoration:none; font-weight:700}
-  @media (max-width:360px){ h1{font-size:38px} .gold3d{font-size:44px} .cats{gap:6px} .cats span{font-size:11px; padding:10px 2px} }
-  @media (prefers-reduced-motion:reduce){ .cta,.cta::after,.dot,.gold3d,.topbtn,.topbtn::after{animation:none} }
-
-  /* v2 minimalista (preto + dourado) */
-  :root{--bg:#000;--bg2:#0B0B0F;--gold:#FFC21A;--gold-lt:#FFD95C;--gold-dk:#D99A00;--muted:#C4C4CC;--dim:#9A9AA6;--faint:#6E6E78;--line:rgba(255,255,255,.08)}
-  html{background:#000}
-  body{background:radial-gradient(100% 46% at 50% 8%,rgba(255,194,26,.30) 0%,rgba(255,194,26,.10) 38%,rgba(255,194,26,0) 68%),linear-gradient(180deg,#0B0B0F 0%,#000 55%)!important;background-color:#000!important}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(70% 45% at 50% 20%,#000,transparent);mask-image:radial-gradient(70% 45% at 50% 20%,#000,transparent)}
-  .avatar{width:176px!important;height:176px!important;padding:0!important;background:none!important;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(31,75,255,.25)!important}
-  .avatar img{width:176px!important;height:176px!important}
-  .cats span{border-color:rgba(255,194,26,.35);background:rgba(255,194,26,.05)}
-  details{background:#0B0B0F;border-color:rgba(255,255,255,.07)}
-  .topbar{background:rgba(0,0,0,.85)!important;border-bottom:1px solid rgba(37,211,102,.25)!important}
-  .topbar .live{color:#25D366!important}
-  .topbar .dot{background:#25D366!important;box-shadow:0 0 8px #25D366!important}
-  .sub{margin-top:22px}
-  .topbar .in{gap:10px!important;padding:9px 12px!important;justify-content:space-between!important}
-  .topbar .live{border:1.5px solid rgba(37,211,102,.7);border-radius:999px;padding:8px 12px;background:rgba(37,211,102,.08);font-size:10px!important;letter-spacing:.6px!important;white-space:nowrap}
-  @media (max-width:420px){.topbar .live{font-size:9.5px!important;padding:7px 10px;letter-spacing:.3px!important}.topbtn{padding:0 12px!important;font-size:13px!important}}
-  @media (max-width:360px){.topbar .live{font-size:8.6px!important;padding:7px 8px}}
-  .hook{margin-top:24px;font-size:38px;line-height:1.06}
-  .hook span{background:linear-gradient(100deg,#FFC21A 0%,#FFC21A 38%,#FFF8DC 50%,#FFC21A 62%,#FFC21A 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 12px rgba(255,194,26,.55)) drop-shadow(0 0 28px rgba(255,194,26,.25));animation:txtshine 3.2s ease-in-out infinite}
-  @keyframes txtshine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
-  @media (prefers-reduced-motion:reduce){.hook span{animation:none}}
-  .hooksub{margin-top:12px;font-size:16px;color:#DCDCE2}
-  .roll{margin-top:30px;width:100%}
-  .rk{display:flex;align-items:center;justify-content:center;gap:10px}
-  .rk i{font-style:normal;font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0}
-  .track{margin-top:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .belt{display:flex;gap:8px;width:max-content;animation:roll 28s linear infinite}
-  .belt span{flex:none;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,194,26,.35);background:rgba(255,194,26,.05);font-size:13px;font-weight:700;white-space:nowrap}
-  @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.belt{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.belt span[aria-hidden]{display:none}}
-  .avatar{width:120px!important;height:120px!important}
-  .avatar img{width:120px!important;height:120px!important}
-  @media (max-width:360px){.hook{font-size:33px}}
+/* telas baixas (iPhone SE etc.) */
+@media (max-height:700px){
+  h1{font-size:31px}.u b{font-size:38px}.u{min-width:62px}.feed{height:36px}.feed span{font-size:14.5px}
+  .slogan{font-size:14px}.cta{padding:14px}.tin{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="in">
-    <span class="live"><span class="dot" aria-hidden="true"></span>AO VIVO: PROMOÇÕES CAINDO AGORA</span>
-    <a class="topbtn" id="cta-top" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06240F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.8-5.2A8.5 8.5 0 1 1 8.2 19.2L3 21z"/></svg>
-      Entrar
-    </a>
-  </div>
-</header>
-<main class="wrap">
+<div class="page">
 
-  <div class="avatar"><img src="/assets/perfil.webp" alt="Matheus, do Garimpo das Promos" width="176" height="176" fetchpriority="high" decoding="async"></div>
+  <section class="live" aria-label="Painel ao vivo">
+    <div class="toprow">
+      <div class="pill"><span class="scan">🔎</span>BUSCANDO OFERTAS AO VIVO<span class="ok" aria-label="ativo"></span></div>
+      <a class="enter" id="cta-top" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR">Entrar</a>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"></div>
+  </section>
 
-  <h1 class="hook">SÓ ACHADOS E PROMOS DE <span>LOJAS CONFIÁVEIS</span></h1>
-  <p class="sub hooksub">do Mercado Livre e da Shopee, com link direto para a loja.</p>
-
-  <a class="cta" id="cta-hero" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR" rel="noopener">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#050B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.8-5.2A8.5 8.5 0 1 1 8.2 19.2L3 21z"/></svg>
-    ENTRAR NO GRUPO VIP
-  </a>
-  <div class="checks"><span><b>✓</b> 100% grátis</span><span><b>✓</b> Sai quando quiser</span></div>
-
-  <div class="roll" aria-label="O que cai no grupo">
-    <div class="kicker rk"><i aria-hidden="true">↓</i>O QUE CAI NO GRUPO<i aria-hidden="true">↓</i></div>
-    <div class="track"><div class="belt"><span>👟 Tênis</span><span>🇧🇷 Perfume nacional</span><span>🇺🇸 Perfume importado</span><span>💪 Suplementos</span><span>📱 Celular</span><span>📺 TV</span><span>❄️ Ar-condicionado</span><span>⌚ Relógio</span><span>👕 Roupas</span><span>🎧 Fone bluetooth</span><span>💻 Notebook</span><span aria-hidden="true">👟 Tênis</span><span aria-hidden="true">🇧🇷 Perfume nacional</span><span aria-hidden="true">🇺🇸 Perfume importado</span><span aria-hidden="true">💪 Suplementos</span><span aria-hidden="true">📱 Celular</span><span aria-hidden="true">📺 TV</span><span aria-hidden="true">❄️ Ar-condicionado</span><span aria-hidden="true">⌚ Relógio</span><span aria-hidden="true">👕 Roupas</span><span aria-hidden="true">🎧 Fone bluetooth</span><span aria-hidden="true">💻 Notebook</span></div></div>
-  </div>
-
-  <section class="stores" aria-label="Lojas">
-    <div class="kicker">PROMOÇÕES GARIMPADAS EM</div>
-    <div class="logos">
-      <div class="logo ml"><img src="data:image/webp;base64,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" alt="Mercado Livre"></div>
-      <div class="logo sh"><img src="data:image/webp;base64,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" alt="Shopee"></div>
-      <div class="logo-wrap"><div class="logo am off"><img src="data:image/webp;base64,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" alt="Amazon (em breve)"></div><em>EM BREVE</em></div>
+  <section class="hero">
+    <div class="avwrap">
+      <span class="glow"></span><span class="ring"></span><span class="ring r2"></span>
+      <img class="av" src="assets/perfil-dourado.webp" alt="Foto do perfil" width="132" height="132">
+      <span class="badge">PROMOS ATÉ <b>80% OFF</b></span>
     </div>
   </section>
 
-  <p class="legal">Sou afiliado: você não paga nada a mais. Os preços são os do momento da captura e podem mudar.</p>
-  <div class="foot">
-    <a href="https://instagram.com/garimpopromos.of" target="_blank" rel="noopener">@garimpopromos.of</a>
-    <span>© 2026 Garimpo das Promos</span>
+  <section class="msg">
+    <h1><em>Promoção de verdade</em><br>no seu WhatsApp</h1>
+    <p class="slogan">A gente caça as melhores ofertas da internet, e você recebe no WhatsApp.</p>
+  </section>
+
+  <section class="timer" aria-label="Próxima oferta no grupo">
+    <div class="tin">
+      <div class="tlabel">⏳ PRÓXIMA OFERTA NO GRUPO</div>
+      <div class="clock">
+        <div class="u"><b id="hh">00</b><small>HORAS</small></div><span class="sep">:</span>
+        <div class="u"><b id="mm">00</b><small>MIN</small></div><span class="sep">:</span>
+        <div class="u"><b id="ss">00</b><small>SEG</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ctawrap">
+    <a class="cta" id="cta-hero" href="https://chat.whatsapp.com/DjnF4j95YLJFnu9bXHktWR">
+      <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 10 9.9 5.3 16 5.3S27 10 27 15.8 22.1 26.4 16 26.4zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+      QUERO ENTRAR NO GRUPO GRÁTIS
+    </a>
+  </section>
+
+  <footer><button class="rights" id="rights" type="button" aria-controls="legal" aria-expanded="false">© Garimpo das Promos — Todos os direitos reservados.</button></footer>
+</div>
+<div class="legal" id="legal" role="dialog" aria-modal="true" aria-label="Avisos e direitos" hidden>
+  <div class="lbox">
+    <button class="lx" id="lx" type="button" aria-label="Fechar">×</button>
+    <h2>Avisos e direitos</h2>
+    <p><strong>Não vendemos nada.</strong> A gente só encontra ofertas no Mercado Livre, na Shopee e em outras lojas e avisa no grupo do WhatsApp quando o preço cai.</p>
+    <p><strong>Somos afiliados.</strong> Quando você compra por um link nosso, a loja pode nos pagar uma comissão. Você não paga nada a mais por isso.</p>
+    <p><strong>Preço e estoque são da loja.</strong> Uma oferta pode mudar ou acabar minutos depois de enviada. Confira sempre o valor final na página da loja antes de comprar.</p>
+    <p><strong>Grupo gratuito.</strong> Você pode silenciar ou sair do grupo quando quiser.</p>
+    <p><strong>Privacidade.</strong> Esta página usa o Pixel da Meta para medir visitas e cliques. Não coletamos seu nome nem seu telefone aqui.</p>
+    <p class="cr">© 2026 Garimpo das Promos. Todos os direitos reservados.</p>
   </div>
-</main>
+</div>
 
 <script>
 (function () {
-  /* O toque vai direto no link oficial chat.whatsapp.com, sem redirecionar por script:
-     assim o celular entrega o convite ao app do WhatsApp (como nos grupos concorrentes).
-     O Lead é registrado no primeiro toque, antes de sair da página. */
-  var sent = false;
-  function trackLead(sourceId) {
-    if (sent) return; sent = true;
-    try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: sourceId }); } catch (e) {}
+  /* Painel rotativo: chamadas genéricas, sem promo específica */
+  var calls = [
+    ["Tênis com até", "45% OFF", ""],
+    ["Perfume importado em", "promoção", ""],
+    ["Suplementos em", "promoção", ""],
+    ["Eletrodomésticos em", "oferta", ""],
+    ["Smartwatch em", "oferta", ""],
+    ["Fone bluetooth com", "preço baixo", ""],
+    ["Ar-condicionado em", "promoção", ""]
+  ];
+  var feed = document.getElementById("feed");
+  feed.innerHTML = calls.map(function (c, i) {
+    return '<span' + (i ? '' : ' class="on"') + '>' + c[0] + ' <b>' + c[1] + '</b></span>';
+  }).join("");
+  var items = feed.children, k = 0;
+  setInterval(function () {
+    var cur = items[k]; cur.classList.remove("on"); cur.classList.add("out");
+    setTimeout(function () { cur.classList.remove("out"); }, 460);
+    k = (k + 1) % items.length; items[k].classList.add("on");
+  }, 2600);
+
+  /* Contador até o próximo envio do bot (:00, :20, :40) */
+  var hh = document.getElementById("hh"), mm = document.getElementById("mm"), ss = document.getElementById("ss");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var d = new Date(), s = d.getMinutes() * 60 + d.getSeconds(), left = 1200 - (s % 1200);
+    hh.textContent = pad(Math.floor(left / 3600)); mm.textContent = pad(Math.floor(left % 3600 / 60)); ss.textContent = pad(left % 60);
   }
+  tick(); setInterval(tick, 1000);
+
+  /* Painel de avisos e direitos */
+  var L = document.getElementById("legal"), R = document.getElementById("rights");
+  function openL() { L.hidden = false; R.setAttribute("aria-expanded", "true"); }
+  function closeL() { L.hidden = true; R.setAttribute("aria-expanded", "false"); }
+  R.addEventListener("click", openL);
+  document.getElementById("lx").addEventListener("click", closeL);
+  L.addEventListener("click", function (e) { if (e.target === L) closeL(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeL(); });
+
+  /* Lead no primeiro toque; o link segue direto para o WhatsApp */
+  var sent = false;
   ["cta-top", "cta-hero"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener("touchstart", function () { trackLead(id); }, { passive: true });
-    el.addEventListener("pointerdown", function () { trackLead(id); });
-    el.addEventListener("click", function () { trackLead(id); });
+    var el = document.getElementById(id); if (!el) return;
+    function lead() { if (sent) return; sent = true; try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: id }); } catch (e) {} }
+    el.addEventListener("touchstart", lead, { passive: true });
+    el.addEventListener("pointerdown", lead);
+    el.addEventListener("click", lead);
   });
 })();
 </script>
