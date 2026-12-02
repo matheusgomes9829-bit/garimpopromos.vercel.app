@@ -234,20 +234,25 @@ src="https://www.facebook.com/tr?id=1608924700676316&ev=PageView&noscript=1"></n
 
 <script>
 (function () {
-  /* O toque vai direto no link oficial chat.whatsapp.com, sem redirecionar por script:
-     assim o celular entrega o convite ao app do WhatsApp (como nos grupos concorrentes).
-     O Lead é registrado no primeiro toque, antes de sair da página. */
-  var sent = false;
+  var CODE = "DjnF4j95YLJFnu9bXHktWR", WEB = "https://chat.whatsapp.com/" + CODE;
+  function openGroup() {
+    var ua = navigator.userAgent || "", isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
+    if (!(isAndroid || isIOS)) { location.href = WEB; return; }
+    location.href = isAndroid
+      ? "intent://chat?code=" + CODE + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end"
+      : "whatsapp://chat?code=" + CODE;
+    setTimeout(function () { if (!document.hidden) location.href = WEB; }, 1600);
+  }
   function trackLead(sourceId) {
-    if (sent) return; sent = true;
     try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: sourceId }); } catch (e) {}
   }
   ["cta-top", "cta-hero"].forEach(function (id) {
     var el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener("touchstart", function () { trackLead(id); }, { passive: true });
-    el.addEventListener("pointerdown", function () { trackLead(id); });
-    el.addEventListener("click", function () { trackLead(id); });
+    if (el) el.addEventListener("click", function (ev) {
+      trackLead(id);
+      ev.preventDefault();
+      setTimeout(openGroup, 300);
+    });
   });
 })();
 </script>
