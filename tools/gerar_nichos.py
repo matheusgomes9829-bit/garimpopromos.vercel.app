@@ -1,7 +1,7 @@
 """Gera as landings de nicho (/fitness e /eletro) a partir do index.html principal.
 
-Mantém o mesmo visual da landing principal e troca só o que é do nicho:
-título, textos, chamadas do painel, link do grupo e o evento Lead do Pixel.
+Cópia fiel da landing principal. Muda só o painel de chamadas do topo
+(tipos de promoção do nicho) e o link do grupo; o Lead leva content_category.
 Rode de novo sempre que o index.html principal mudar: python3 tools/gerar_nichos.py
 """
 from pathlib import Path
@@ -76,41 +76,19 @@ def troca(html, antigo, novo, nome):
 
 
 def gera(nicho, cfg):
+    """Cópia fiel do index.html: muda só o painel de chamadas do topo e o link do grupo."""
     h = BASE
-    # caminhos absolutos (a página fica em /<nicho>/)
+    # caminhos absolutos para os arquivos de /assets funcionarem dentro de /<nicho>/
     h = h.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     h = h.replace("url(assets/", "url(/assets/")
-    h = troca(h, "<title>Grupo de ofertas no WhatsApp · Garimpo das Promos</title>", f"<title>{cfg['title']}</title>", "title")
-    h = troca(h, 'content="A gente caça as melhores ofertas da internet, e você recebe no WhatsApp. Grupo grátis."',
-              f'content="{cfg["desc"]}"', "description")
-    h = troca(h, GRUPO_GERAL, cfg["link"], "link do grupo")  # troca os dois botões
-    h = troca(h, 'PROMOS ATÉ <b>80% OFF</b>', cfg["badge"], "selo")
-    h = troca(h, "<h1><em>Promoção de verdade</em><br>no seu WhatsApp</h1>", f"<h1>{cfg['h1']}</h1>", "h1")
-    h = troca(h, "A gente caça as melhores ofertas da internet, e você recebe no WhatsApp.</p>", cfg["slogan"] + "</p>", "slogan")
-    h = troca(h, "QUERO ENTRAR NO GRUPO GRÁTIS", cfg["cta"], "texto do botão")
-
-    # contador de "próxima oferta" sai (o ritmo dos grupos de nicho é diferente) e entra a lista do que o grupo recebe
-    ini = h.index('  <section class="timer"')
-    fim = h.index("</section>", ini) + len("</section>")
-    itens = "\n".join(f"      <li><span>{e}</span>{t}</li>" for e, t in cfg["itens"])
-    h = h[:ini] + (
-        '  <section class="recebe" aria-label="O que chega no grupo">\n'
-        '    <div class="tlabel">📲 O QUE CHEGA NO GRUPO</div>\n'
-        f'    <ul>\n{itens}\n    </ul>\n'
-        '  </section>'
-    ) + h[fim:]
-    h = troca(h, "/* telas baixas (iPhone SE etc.) */", ITENS_CSS + "\n/* telas baixas (iPhone SE etc.) */", "css")
-
-    ini = h.index("  /* Contador até o próximo envio")
-    fim = h.index("  /* Painel de avisos e direitos */")
-    h = h[:ini] + h[fim:]
+    h = troca(h, GRUPO_GERAL, cfg["link"], "link do grupo")  # os dois botões (Entrar e principal)
 
     calls = ",\n".join(f'    ["{a}", "{b}", ""]' for a, b in cfg["calls"])
     ini = h.index("  var calls = [")
     fim = h.index("];", ini) + 2
     h = h[:ini] + "  var calls = [\n" + calls + "\n  ];" + h[fim:]
 
-    # Lead com o nicho, para separar no Gerenciador de Eventos
+    # Lead com o nicho, para separar no Gerenciador de Eventos (não muda nada na tela)
     h = troca(h, 'window.fbq("track", "Lead", { content_name: id });',
               f'window.fbq("track", "Lead", {{ content_name: id, content_category: "{nicho}" }});', "lead")
 
